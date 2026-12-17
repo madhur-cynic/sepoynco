@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sepoy &amp; Co × fastrr</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#08171A;--bg2:#0D2125;--card:#102A2F;--card2:#163539;--line:#21454A;--ink:#EEF3EF;--muted:#A3B8B6;--gold:#C9A25E;--gold2:#E8CB8C;--rose:#E39B7B;--plum:#1C4A4F;--green:#5CC79A;--amber:#E7B54E;--red:#E07A6A;--r:22px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(900px 600px at 85% -10%,rgba(201,162,94,.14),transparent 60%),radial-gradient(800px 600px at -10% 30%,rgba(28,74,79,.55),transparent 60%);z-index:-1}
+h1,h2,h3,h4.f{font-family:"DM Serif Display",Georgia,serif;font-weight:400;letter-spacing:-.005em;line-height:1.08}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+nav{position:sticky;top:12px;z-index:50;margin:12px auto 0;max-width:1180px;padding:0 24px}
+.nbar{display:flex;align-items:center;justify-content:space-between;gap:16px;background:rgba(13,33,37,.85);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:999px;padding:10px 12px 10px 22px}
+.logo{flex:none;font-family:"DM Serif Display",serif;font-weight:700;font-size:22px;letter-spacing:.14em}
+.logo i{font-style:normal;color:var(--gold);margin:0 6px;letter-spacing:0}
+.logo span{letter-spacing:0;font-weight:600}
+nav ul{display:flex;list-style:none;gap:2px;flex-wrap:wrap}
+nav li a{display:block;padding:7px 12px;border-radius:999px;font-size:13.5px;color:var(--muted);text-decoration:none;font-weight:500}
+nav li a:hover{background:var(--card2);color:var(--ink)}
+.eyeb{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+.hero{padding:70px 0 40px}
+.hero h1{font-size:clamp(44px,6vw,78px);max-width:960px}
+.hero h1 em{font-style:italic;color:var(--gold2)}
+.lede{font-size:18.5px;color:var(--muted);max-width:860px;margin-top:22px}
+.lede b{color:var(--ink);font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:36px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.stat b{display:block;font-family:"DM Serif Display",serif;font-size:34px;color:var(--gold2);line-height:1.05;font-weight:700}
+.stat span{font-size:13px;color:var(--muted)}
+section.band{padding:80px 0 8px}
+.sec{max-width:840px;margin-bottom:30px}
+.sec h2{font-size:clamp(34px,4.2vw,54px)}
+.sec h2 em{font-style:italic;color:var(--gold2)}
+.sec p{color:var(--muted);font-size:17px;margin-top:12px}
+/* gaps */
+.gaps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.gap{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.gap .n{font-family:"DM Serif Display",serif;font-size:36px;color:var(--gold);line-height:1}
+.gap h3{font-size:23px;margin:10px 0 8px}
+.gap p{font-size:14.5px;color:var(--muted)}
+.gap .fx{margin-top:12px;font-size:13px;color:var(--gold2);font-weight:600}
+/* tabs */
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}
+.tab{display:flex;gap:14px;align-items:center;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:14px 16px;cursor:pointer;font:inherit;color:inherit;transition:.15s}
+.tab:hover{border-color:#3A6469}
+.tab.on{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,162,94,.14)}
+.av{width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-family:"DM Serif Display",serif;font-weight:700;font-size:24px;color:#fff;flex:none}
+.tab b{display:block;font-size:15px}
+.tab small{color:var(--muted);font-size:12.5px;line-height:1.35;display:block}
+.persona{display:none}.persona.on{display:block}
+.phead{background:linear-gradient(135deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:26px;padding:28px 30px;display:grid;grid-template-columns:1.3fr 1fr;gap:28px;margin-bottom:14px}
+.phead h3{font-size:44px}
+.phead .tag{font-size:22px;color:var(--ink);margin-top:6px;font-family:"DM Serif Display",serif;font-style:italic;opacity:.9}
+.phead .role{font-size:13.5px;color:var(--muted);margin-top:12px}
+.phead .quote{margin-top:16px;border-left:2px solid var(--gold);padding-left:14px;font-family:"DM Serif Display",serif;font-size:20px;color:var(--gold2)}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:14px 20px;align-content:start}
+.facts h5{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:3px}
+.facts p{font-size:14px}
+.frames{display:grid;gap:14px}
+.frame{display:grid;grid-template-columns:100px 1fr 340px;gap:20px;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:20px}
+.when{border-radius:16px;padding:14px 12px;color:#fff}
+.when b{display:block;font-family:"DM Serif Display",serif;font-size:36px;line-height:1}
+.when span{display:block;font-size:11.5px;font-weight:700;letter-spacing:.05em;margin-top:8px;text-transform:uppercase;opacity:.95}
+.when small{display:block;font-size:12px;opacity:.8;margin-top:4px}
+.frame h4{font-family:"DM Serif Display",serif;font-size:28px;line-height:1.15;font-weight:600}
+.scene{color:#C9D8D5;font-size:15px;margin-top:8px}
+.q{margin-top:12px;background:var(--card2);border-radius:12px;padding:10px 14px;font-family:"DM Serif Display",serif;font-style:italic;font-size:18px;color:var(--gold2)}
+.prods{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.prods span{font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.prods span:first-child{background:var(--gold);color:#1A1208;border-color:var(--gold)}
+.why{margin-top:12px;display:grid;gap:6px}
+.why p{font-size:13.5px;color:var(--muted);padding-left:12px;border-left:2px solid var(--line)}
+.why p b{color:var(--ink)}
+/* mocks */
+.mock{background:#071316;border:1px solid var(--line);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.dev{background:#FBF7F2;color:#1E1620;border-radius:14px;padding:14px;font-size:13px}
+.dev h5{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#8A7A88;margin-bottom:10px;display:flex;justify-content:space-between}
+.kv{display:grid;grid-template-columns:78px 1fr;gap:6px 10px;font-size:12.5px}
+.kv dt{color:#8A7A88;font-family:ui-monospace,Menlo,monospace;font-size:11.5px}
+.kv dd{font-weight:600}
+.tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:10px}
+.tags span{font-size:10.5px;font-weight:700;padding:3px 8px;border-radius:999px;background:#E2F1EE;color:#1C5E5A}
+.opt{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 10px;border:1px solid #E7DDE3;border-radius:10px;margin-top:6px}
+.opt b{font-size:13px}
+.opt small{display:block;color:#7D6F7B;font-size:11.5px}
+.opt.sel{border-color:#1E1620;box-shadow:inset 0 0 0 1px #1E1620}
+.opt.off{opacity:.45}
+.chip{font-size:10.5px;font-weight:700;padding:3px 7px;border-radius:999px;white-space:nowrap}
+.chip.g{background:#E3F4EC;color:#1F8A5B}.chip.a{background:#FBF0D8;color:#A27312}.chip.r{background:#FBE5E1;color:#B74131}.chip.n{background:#EFEAEE;color:#7D6F7B}
+.tot{display:flex;justify-content:space-between;font-weight:700;margin-bottom:4px}
+.chat .row{display:flex;margin-top:6px}
+.chat .row.o{justify-content:flex-end}
+.chat .b{max-width:85%;padding:8px 11px;border-radius:12px;font-size:12.5px}
+.chat .o .b{background:#123A3E;color:#F4ECE4;border-bottom-right-radius:4px}
+.chat .i .b{background:#F3E9DD;border-bottom-left-radius:4px}
+.chat .i .b em{display:block;font-style:normal;font-size:10px;font-weight:700;letter-spacing:.08em;color:#A27312;margin-bottom:2px}
+.wa{background:#E9F6EE;color:#1E1620;border-radius:14px;padding:12px}
+.wa .hd{font-size:12px;font-weight:700;color:#0E6E45;display:flex;justify-content:space-between;margin-bottom:8px}
+.wa .msg{background:#fff;border-radius:12px;padding:10px 12px;font-size:12.8px;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.wa .btns{display:grid;gap:4px;margin-top:6px}
+.wa .btns span{background:#fff;border-radius:10px;padding:7px;text-align:center;color:#1A73E8;font-weight:600;font-size:12.5px}
+.seq .st{display:grid;grid-template-columns:54px 1fr auto;gap:8px;align-items:center;padding:7px 0;border-top:1px solid #EFE7EC;font-size:12px}
+.seq .st:first-of-type{border-top:0}
+.seq .st b{font-size:11.5px;color:#8A7A88}
+.seq .st small{display:block;color:#7D6F7B;font-size:11px}
+.reel{border-radius:14px;overflow:hidden;background:linear-gradient(160deg,#1C5E5A,#0F3236 60%,#061214);color:#fff;padding:14px;min-height:200px;display:flex;flex-direction:column;justify-content:space-between}
+.reel .h{font-size:11.5px;font-weight:600;opacity:.85}
+.reel .t{font-family:"DM Serif Display",serif;font-size:28px;line-height:1.05}
+.reel .cta{background:#fff;color:#1E1620;border-radius:8px;padding:7px;text-align:center;font-weight:700;font-size:12px}
+.big{background:linear-gradient(135deg,var(--plum),#0F3236);border:1px solid #2C6A6E;border-radius:14px;padding:14px 16px}
+.big b{font-family:"DM Serif Display",serif;font-size:30px;display:block;line-height:1.05;color:var(--gold2)}
+.big span{font-size:12.5px;color:#C9D8D5}
+/* signals */
+.tagwall{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.tg{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.tg h4{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+.tg p{display:flex;flex-wrap:wrap;gap:6px}
+.tg p span{font-size:12.5px;padding:5px 10px;border-radius:999px;background:var(--card2);border:1px solid var(--line)}
+.note{font-size:12.5px;color:var(--muted);margin-top:10px}
+/* lanes */
+.lanes{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.lane{border-radius:var(--r);padding:22px;background:var(--card);border:1px solid var(--line);border-top:4px solid}
+.lane h4{font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:700}
+.lane h3{font-size:26px;margin:6px 0 8px}
+.lane p{font-size:14.5px;color:var(--muted)}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.pill{font-size:12px;font-weight:600;padding:5px 10px;border-radius:999px;background:var(--card2);border:1px solid var(--line)}
+.pill.x{text-decoration:line-through;opacity:.5}
+.rules{margin-top:12px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.rule{background:var(--card2);border:1px solid var(--line);border-radius:18px;padding:16px}
+.rule h4{font-size:15px;margin-bottom:4px;color:var(--gold2)}
+.rule p{font-size:13.5px;color:var(--muted)}
+/* calendar */
+.cal{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.cm{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+.cm .w{font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+.cm h4{font-family:"DM Serif Display",serif;font-size:22px;margin:4px 0 6px;font-weight:600}
+.cm p{font-size:13px;color:var(--muted)}
+.cm .ch{margin-top:10px;font-size:11.5px;color:var(--gold2);font-weight:600}
+/* table */
+.tblw{overflow-x:auto}
+table{width:100%;border-collapse:separate;border-spacing:0;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;font-size:14px}
+th{text-align:left;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);background:var(--card2);padding:13px 15px;border-bottom:1px solid var(--line)}
+td{padding:13px 15px;border-bottom:1px solid var(--line);vertical-align:top;color:#C9D8D5}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:600;color:var(--ink);white-space:nowrap}
+/* proof */
+.proof{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.pf{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.pf b{font-family:"DM Serif Display",serif;font-size:34px;color:var(--gold2);display:block;line-height:1.05;font-weight:700}
+.pf h4{font-size:14px;margin-top:6px}
+.pf p{font-size:13px;color:var(--muted);margin-top:4px}
+.cta{background:linear-gradient(135deg,#14403F,#1D1621);border:1px solid #2C6A6E;border-radius:30px;padding:40px;margin-top:8px}
+.cta h2{font-size:clamp(34px,4vw,52px)}
+.cta h2 em{font-style:italic;color:var(--gold2)}
+.cta p.l{color:#C9D8D5;font-size:17px;margin-top:12px;max-width:760px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:24px}
+.steps div{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:18px}
+.steps span{font-family:"DM Serif Display",serif;font-size:32px;color:var(--gold)}
+.steps h3{font-size:23px;margin:2px 0 6px}
+.steps p{font-size:14px;color:#C9D8D5}
+footer{padding:40px 0 60px;color:var(--muted);font-size:12.5px}
+footer p+p{margin-top:8px}
+@media(max-width:980px){
+ nav ul{display:none}
+ .stats{grid-template-columns:repeat(2,1fr)}
+ .gaps,.tabs,.phead,.tagwall,.lanes,.rules,.cal,.proof,.steps{grid-template-columns:1fr}
+ .frame{grid-template-columns:1fr}
+ .when{display:flex;gap:12px;align-items:baseline}
+}
+.stat b,.frame h4,.gap .n,.pf b,.big b,.cm h4,.av,.logo,.when b,.phead h3,.steps span{font-weight:400!important}
+</style>
+</head>
+<body>
+<nav><div class="nbar"><div class="logo">SEPOY &amp; CO<i>×</i><span>fastrr</span></div>
+<ul>
+<li><a href="#gaps">The gaps</a></li>
+<li><a href="#shoppers">Three shoppers</a></li>
+<li><a href="#signals">Signals</a></li>
+<li><a href="#refill">Refills</a></li>
+<li><a href="#restock">Back in stock</a></li>
+<li><a href="#suite">The suite</a></li>
+<li><a href="#demo">Next step</a></li>
+</ul></div></nav>
+
+<header class="hero"><div class="wrap">
+<span class="eyeb">A proposal for Sepoy &amp; Co · December 2026</span>
+<h1>Every G&amp;T runs out. <em>Be there</em> before it does.</h1>
+<p class="lede">Sepoy &amp; Co mixers sit in home bars across India, and every bottle has a natural end date. Today most website shoppers arrive anonymously, best sellers sell out mid-season, and a happy buyer has no easy way to stay stocked. fastrr recognises who’s shopping, brings them back when their favourite is back, and turns one-off orders into refills. Three shoppers show how: <b>Kabir, hosting a party in Gurugram</b>; <b>Naina, gifting Explorer’s Kits in Mumbai</b>; and <b>Arjun, a G&amp;T regular in Bengaluru</b>.</p>
+<div class="stats">
+ <div class="stat"><b>45–55%</b><span>of anonymous visitors identified</span></div>
+ <div class="stat"><b>26+</b><span>buyer tags per shopper</span></div>
+ <div class="stat"><b>220M+</b><span>addresses and 1B+ data points</span></div>
+ <div class="stat"><b>10–12%</b><span>of revenue from Engage at one live brand</span></div>
+ <div class="stat"><b>96%+</b><span>delivery-date accuracy</span></div>
+</div>
+</div></header>
+
+<section class="band" id="gaps"><div class="wrap">
+<div class="sec"><span class="eyeb">Where demand leaks</span><h2>Four gaps between <em>a great mixer</em> and a repeat buyer.</h2></div>
+<div class="gaps">
+ <div class="gap"><div class="n">01</div><h3>Anonymous browsers</h3><p>Party planners, gifters and premium drinkers look the same until they buy, and most never sign up.</p><div class="fx">→ Identify + Signals</div></div>
+ <div class="gap"><div class="n">02</div><h3>Sold-out best sellers</h3><p>When a favourite tonic or ginger ale is out of stock, that demand walks away unless someone tells the shopper it’s back.</p><div class="fx">→ Back-in-stock journeys</div></div>
+ <div class="gap"><div class="n">03</div><h3>Carts left before the party</h3><p>Hosts compare flavours and leave. The deciding question is usually “will it arrive in time?”</p><div class="fx">→ Cart recovery with delivery dates</div></div>
+ <div class="gap"><div class="n">04</div><h3>No refill habit</h3><p>A regular buys, runs out, and grabs whatever’s nearest. There’s no subscription on the site today.</p><div class="fx">→ Refills + Save &amp; Subscribe</div></div>
+</div>
+</div></section>
+
+<section class="band" id="shoppers"><div class="wrap">
+<div class="sec"><span class="eyeb">Storyboard</span><h2>Three shoppers, <em>one season of pours.</em></h2><p>Pick a shopper to follow their journey from first visit to their next order.</p></div>
+<div class="tabs">
+ <button class="tab on" data-k="kabir" onclick="show('kabir')"><span class="av" style="background:#1C6E6A">K</span><span><b>Kabir, 32 · Gurugram</b><small>House-party host · Saturday · stocking up</small></span></button>
+ <button class="tab" data-k="naina" onclick="show('naina')"><span class="av" style="background:#A9763A">N</span><span><b>Naina, 38 · Mumbai</b><small>Festive gifter · Explorer’s Kits for friends</small></span></button>
+ <button class="tab" data-k="arjun" onclick="show('arjun')"><span class="av" style="background:#3E5C8A">A</span><span><b>Arjun, 41 · Bengaluru</b><small>G&amp;T regular · runs out every few weeks</small></span></button>
+</div>
+
+<!-- KABIR -->
+<div class="persona on" id="p-kabir">
+ <div class="phead"><div><h3>Kabir, 32.</h3><p class="tag">Twenty friends on Saturday. He wants the bar to look like he knows what he’s doing.</p><p class="role">Product manager · Gurugram · first visit to sepoyandco.com · found it via a friend’s story</p><p class="quote">“If the tonic’s good, nobody notices the gin.”</p></div>
+ <div class="facts"><div><h5>Signals</h5><p>Party planner · premium · weekend bulk</p></div><div><h5>Looking at</h5><p>Indian tonic, ginger ale, a tasting pack</p></div><div><h5>Deadline</h5><p>Saturday evening</p></div><div><h5>Pays</h5><p>UPI, prepaid</p></div></div></div>
+ <div class="frames">
+  <div class="frame"><div class="when" style="background:#1C6E6A"><b>01</b><span>Mon 22:40</span><small>First visit</small></div>
+   <div><h4>A first-time visitor, already understood.</h4><p class="scene">Kabir browses tonics and tasting packs without signing up. Identify recognises him, and Signals tags him as a premium weekend buyer who tends to buy in bulk.</p>
+   <div class="q">“Which one goes with gin and which with whisky?”</div>
+   <div class="prods"><span>fastrr Identify</span><span>fastrr Signals</span></div>
+   <div class="why"><p><b>45–55% of anonymous visitors identified.</b> No email pop-up needed to know who he is.</p></div></div>
+   <div class="mock"><div class="dev"><h5>Session · no login <span>Identified</span></h5><dl class="kv"><dt>pages</dt><dd>Tonic Water · Ginger Mixers · Tasting Packs</dd><dt>source</dt><dd>Instagram · friend’s story</dd><dt>active</dt><dd>21:30–23:30</dd><dt>match</dt><dd>Kabir · Gurugram 122002</dd></dl><div class="tags"><span>Party planner</span><span>Premium</span><span>Weekend bulk</span><span>Prepaid</span></div></div></div></div>
+
+  <div class="frame"><div class="when" style="background:#1C6E6A"><b>02</b><span>Mon 22:45</span><small>Sold out</small></div>
+   <div><h4>The tonic he wants is sold out. He doesn’t leave empty-handed.</h4><p class="scene">The Indian Tonic is sold out. Instead of a dead end, he taps “Notify me on WhatsApp” in one step, since Identify already has his number.</p>
+   <div class="q">“Tell me when it’s back.”</div>
+   <div class="prods"><span>fastrr Engage</span><span>Back-in-stock</span></div>
+   <div class="why"><p><b>Sold-out demand, captured.</b> Every “notify me” becomes a list Sepoy can bring back on restock day.</p></div></div>
+   <div class="mock"><div class="dev"><h5>Indian Tonic Water <span>Sold out</span></h5><div class="opt off"><div><b>Add to cart</b><small>Currently sold out</small></div><span class="chip n">Sold out</span></div><div class="opt sel"><div><b>Notify me on WhatsApp</b><small>+91 98XXXXXX40 · already filled</small></div><span class="chip g">1 tap</span></div><div class="opt"><div><b>Try instead: Cucumber Tonic</b><small>Similar, in stock</small></div></div></div></div></div>
+
+  <div class="frame"><div class="when" style="background:#1C6E6A"><b>03</b><span>Wed 11:00</span><small>Restock</small></div>
+   <div><h4>Back in stock, with a reason to order today.</h4><p class="scene">On restock day, Kabir gets a WhatsApp alert. Because Signals knows he has a weekend deadline, it leads with timing: dispatched today, here before Saturday.</p>
+   <div class="q">“Perfect, ordering now.”</div>
+   <div class="prods"><span>fastrr Engage</span><span>Delivery-date promise</span></div>
+   <div class="why"><p><b>96%+ delivery-date accuracy.</b> A real date for his pin code, using Sepoy’s same-day dispatch.</p></div></div>
+   <div class="mock"><div class="wa"><div class="hd"><span>Sepoy &amp; Co</span><span>✓ Verified</span></div><div class="msg">Hi Kabir, Indian Tonic Water is back 🍋 Order today and it’s dispatched today, arriving in Gurugram by Friday, in time for Saturday.</div><div class="btns"><span>Order now</span><span>Add ginger ale too</span></div></div></div></div>
+
+  <div class="frame"><div class="when" style="background:#1C6E6A"><b>04</b><span>Wed 11:05</span><small>Cart left</small></div>
+   <div><h4>Cart left at checkout, recovered in two hours.</h4><p class="scene">He builds a bigger cart, then gets pulled into a meeting. The recovery message skips the discount and answers the question that matters: it will arrive before the party.</p>
+   <div class="q">“Right, I was buying this.”</div>
+   <div class="prods"><span>fastrr Engage</span><span>Cart recovery</span></div>
+   <div class="why"><p><b>Recovery by segment.</b> Deadline buyers hear about delivery; price-led buyers hear about the offer.</p></div></div>
+   <div class="mock"><div class="dev seq"><h5>Cart recovery · Kabir <span>Engage</span></h5>
+    <div class="st"><b>+30m</b><div>WhatsApp<small>Your cart · arrives Fri</small></div><span class="chip g">Read</span></div>
+    <div class="st"><b>+2h</b><div>WhatsApp<small>Still need it for Saturday?</small></div><span class="chip g">Converted</span></div>
+    <div class="st"><b>+1d</b><div>Email<small>Holiday sale reminder</small></div><span class="chip n">Stopped</span></div>
+    <div class="st"><b>+2d</b><div>Meta<small>Engage audience</small></div><span class="chip n">Stopped</span></div></div></div></div>
+
+  <div class="frame"><div class="when" style="background:#1C6E6A"><b>05</b><span>Mon after</span><small>After the party</small></div>
+   <div><h4>The party’s over. The bar needs restocking.</h4><p class="scene">Two days later, Engage asks how the party went and offers a refill of what ran out first, with the option to set it on repeat.</p>
+   <div class="q">“The ginger ale went first. Again, please.”</div>
+   <div class="prods"><span>fastrr Engage</span><span>Post-party refill</span></div>
+   <div class="why"><p><b>One party becomes a repeat customer.</b> He gets refill timing from his own order, not a fixed blast.</p></div></div>
+   <div class="mock"><div class="big"><b>1 party</b><span>→ a refill order, and a home-bar regular</span></div></div></div>
+ </div>
+</div>
+
+<!-- NAINA -->
+<div class="persona" id="p-naina">
+ <div class="phead"><div><h3>Naina, 38.</h3><p class="tag">Eight friends, one gift each, and no time to think about it.</p><p class="role">Architect · Mumbai · buying festive gifts in the last two weeks of December</p><p class="quote">“I want something that looks thoughtful and travels well.”</p></div>
+ <div class="facts"><div><h5>Signals</h5><p>Festive gifter · premium · buys in multiples</p></div><div><h5>Looking at</h5><p>Gin, whisky and vodka Explorer’s Kits</p></div><div><h5>Deadline</h5><p>Before New Year’s Eve</p></div><div><h5>Worry</h5><p>Glass breaking in transit</p></div></div></div>
+ <div class="frames">
+  <div class="frame"><div class="when" style="background:#A9763A"><b>01</b><span>Sun 20:00</span><small>Instagram</small></div>
+   <div><h4>Found as a gifter, before she searched.</h4><p class="scene">Naina sees a Sepoy ad for Explorer’s Kits as festive gifts. It reaches her because Signals tags her as someone who buys premium gifts in multiples at this time of year.</p>
+   <div class="q">“Oh, that’s a cute gift.”</div>
+   <div class="prods"><span>fastrr Ads</span><span>Gifter audience</span></div>
+   <div class="why"><p><b>Audiences built from buying behaviour.</b> Festive gifters plugged into Meta and Google, optimised on delivered orders.</p></div></div>
+   <div class="mock"><div class="reel"><div class="h">sepoyandco · Sponsored</div><div class="t">A gift for the friend who has every bottle.</div><div class="cta">Shop Explorer’s Kits</div></div></div></div>
+
+  <div class="frame"><div class="when" style="background:#A9763A"><b>02</b><span>Sun 20:10</span><small>Questions</small></div>
+   <div><h4>Which kit, for whom, and will it break?</h4><p class="scene">She asks which kit suits a whisky drinker and whether glass bottles survive delivery. Assist answers from Sepoy’s own content: the Whisky Explorer’s Kit, and Sepoy’s protective packaging.</p>
+   <div class="q">“Three gin, three whisky, two vodka.”</div>
+   <div class="prods"><span>fastrr Assist</span></div>
+   <div class="why"><p><b>24/7 answers from Sepoy’s content.</b> Bulk or corporate orders go to Sepoy’s team.</p></div></div>
+   <div class="mock"><div class="dev chat"><h5>Sepoy &amp; Co · Assist <span>online</span></h5>
+    <div class="row o"><div class="b">Best kit for a whisky lover? And do the bottles arrive safe?</div></div>
+    <div class="row i"><div class="b"><em>ASSIST</em>The Whisky Explorer’s Kit is built for whisky pairings. Every order is packed in protective packaging to prevent breakage. Ordering for a group? I can connect you to our team.</div></div>
+    <div class="row o"><div class="b">8 kits, I’ll order now</div></div></div></div></div>
+
+  <div class="frame"><div class="when" style="background:#A9763A"><b>03</b><span>Sun 20:18</span><small>Checkout</small></div>
+   <div><h4>Eight kits, one minute.</h4><p class="scene">Her address fills itself, the holiday discount applies automatically, and she pays by card. The delivery date lands well before New Year’s Eve.</p>
+   <div class="q">“Done. Gifts sorted.”</div>
+   <div class="prods"><span>fastrr Checkout</span><span>Quick Pay</span></div>
+   <div class="why"><p><b>98% address pre-fill.</b> A gifting order, without the form-filling.</p></div></div>
+   <div class="mock"><div class="dev"><h5>Payment <span>Low risk</span></h5><div class="tot"><span>8 × Explorer’s Kit</span><span>₹12,392</span></div><div class="tot" style="font-size:12px;font-weight:600;color:#1F8A5B"><span>Holiday Sale 15% off</span><span>− ₹1,859</span></div>
+    <div class="opt sel"><div><b>Card · Quick Pay</b><small>Saved card</small></div><span class="chip g">Chosen</span></div>
+    <div class="opt"><div><b>UPI</b><small>One tap</small></div></div>
+    <div class="tot" style="margin-top:10px;font-size:12px;font-weight:600"><span>Delivery by</span><span>Sat, 27 Dec</span></div></div></div></div>
+
+  <div class="frame"><div class="when" style="background:#A9763A"><b>04</b><span>January</span><small>For herself</small></div>
+   <div><h4>The gifter becomes a buyer, for herself.</h4><p class="scene">After the holidays, Engage invites Naina to try the flavours she gave away, starting with a tasting pack.</p>
+   <div class="q">“I never actually tried the elderflower.”</div>
+   <div class="prods"><span>fastrr Engage</span><span>Gifter to buyer</span></div>
+   <div class="why"><p><b>Second-order journeys.</b> Gifters get a reason to buy for themselves.</p></div></div>
+   <div class="mock"><div class="wa"><div class="hd"><span>Sepoy &amp; Co</span><span>✓ Verified</span></div><div class="msg">Hi Naina, hope your friends loved their kits 🎁 Treat yourself next: a tasting pack of the flavours you gifted.</div><div class="btns"><span>Shop tasting packs</span><span>Remind me before Diwali</span></div></div></div></div>
+
+  <div class="frame"><div class="when" style="background:#A9763A"><b>05</b><span>October</span><small>Next season</small></div>
+   <div><h4>Next festive season, she’s first in line.</h4><p class="scene">Before Diwali, Engage reminds Naina of last year’s order with a one-tap reorder and the new festive kit.</p>
+   <div class="q">“Same again, plus two more.”</div>
+   <div class="prods"><span>fastrr Engage</span><span>Occasion journeys</span></div>
+   <div class="why"><p><b>Occasion calendar.</b> Diwali, Christmas and New Year, timed to each gifter.</p></div></div>
+   <div class="mock"><div class="big"><b>8 → 10 kits</b><span>a yearly gifting customer (illustrative)</span></div></div></div>
+ </div>
+</div>
+
+<!-- ARJUN -->
+<div class="persona" id="p-arjun">
+ <div class="phead"><div><h3>Arjun, 41.</h3><p class="tag">A G&amp;T most evenings. Always runs out on a Friday.</p><p class="role">Finance director · Bengaluru · has ordered Indian Tonic three times in four months, sometimes buys on quick commerce</p><p class="quote">“I keep meaning to order before it runs out.”</p></div>
+ <div class="facts"><div><h5>Signals</h5><p>Repeat buyer · ~5-week cycle · prepaid</p></div><div><h5>Favourite</h5><p>Indian Tonic Water</p></div><div><h5>Also buys</h5><p>Quick commerce when he runs out</p></div><div><h5>Open to</h5><p>New flavours</p></div></div></div>
+ <div class="frames">
+  <div class="frame"><div class="when" style="background:#3E5C8A"><b>01</b><span>Week 4</span><small>Running low</small></div>
+   <div><h4>A refill reminder, timed to his glass.</h4><p class="scene">Signals sees Arjun reorders about every five weeks. In week four, Engage sends a one-tap refill on WhatsApp, before he runs out.</p>
+   <div class="q">“Yes, same as last time.”</div>
+   <div class="prods"><span>fastrr Engage</span><span>Refill journey</span></div>
+   <div class="why"><p><b>Timed to his cycle, not a fixed date.</b> Fewer last-minute runs to wherever is nearest.</p></div></div>
+   <div class="mock"><div class="wa"><div class="hd"><span>Sepoy &amp; Co</span><span>✓ Verified</span></div><div class="msg">Hi Arjun, running low on Indian Tonic? 🍸 Reorder in one tap, dispatched today.</div><div class="btns"><span>Reorder same pack</span><span>Swap flavour</span><span>Not yet</span></div></div></div></div>
+
+  <div class="frame"><div class="when" style="background:#3E5C8A"><b>02</b><span>Week 4</span><small>Subscribe</small></div>
+   <div><h4>Third refill? Make it automatic.</h4><p class="scene">At his third refill, checkout offers Save &amp; Subscribe: his tonic every five weeks, with a subscriber price, and full control from WhatsApp.</p>
+   <div class="q">“Every five weeks, and I can skip? Done.”</div>
+   <div class="prods"><span>Save &amp; Subscribe</span><span>fastrr Checkout</span></div>
+   <div class="why"><p><b>Subscriptions, new for Sepoy.</b> Regulars locked in to D2C, with predictable demand for planning.</p></div></div>
+   <div class="mock"><div class="dev"><h5>Checkout <span>Repeat buyer</span></h5><div class="tot"><span>Indian Tonic Water</span><span>₹1,320</span></div>
+    <div class="opt"><div><b>One-time order</b><small>₹1,320</small></div></div>
+    <div class="opt sel"><div><b>Save &amp; Subscribe</b><small>Every 5 weeks · subscriber price · skip anytime</small></div><span class="chip g">Chosen</span></div>
+    <div class="opt"><div><b>UPI Autopay</b><small>Charged before each dispatch</small></div><span class="chip n">Payment</span></div></div></div></div>
+
+  <div class="frame"><div class="when" style="background:#3E5C8A"><b>03</b><span>Week 9</span><small>Manage</small></div>
+   <div><h4>Travelling? Skip by reply.</h4><p class="scene">Before the next dispatch, WhatsApp gives Arjun a heads-up. He’s travelling, so he skips one delivery with a single reply, without logging in.</p>
+   <div class="q">“Skip this one, I’m away.”</div>
+   <div class="prods"><span>fastrr Engage</span><span>Subscription controls</span></div>
+   <div class="why"><p><b>Skip, pause or swap on WhatsApp.</b> Easy control keeps subscribers from cancelling.</p></div></div>
+   <div class="mock"><div class="wa"><div class="hd"><span>Sepoy &amp; Co</span><span>✓ Verified</span></div><div class="msg">Hi Arjun, your next Indian Tonic dispatches on Monday. Want to change anything?</div><div class="btns"><span>Keep it</span><span>Skip this one</span><span>Add a new flavour</span></div></div></div></div>
+
+  <div class="frame"><div class="when" style="background:#3E5C8A"><b>04</b><span>Week 14</span><small>New flavour</small></div>
+   <div><h4>New flavours go to the people who’ll try them.</h4><p class="scene">Signals tags Arjun as open to new flavours. When Sepoy launches something new, he’s offered it as an add-on to his next box, not as a separate order.</p>
+   <div class="q">“Add one. Let’s see.”</div>
+   <div class="prods"><span>fastrr Signals</span><span>Add-on to subscription</span></div>
+   <div class="why"><p><b>Launches with a ready audience.</b> Bigger baskets from subscribers, not discounts.</p></div></div>
+   <div class="mock"><div class="dev seq"><h5>Arjun’s subscription <span>Engage</span></h5>
+    <div class="st"><b>Wk 4</b><div>Indian Tonic<small>Subscribed</small></div><span class="chip g">Delivered</span></div>
+    <div class="st"><b>Wk 9</b><div>Indian Tonic<small>Skipped by reply</small></div><span class="chip n">Skipped</span></div>
+    <div class="st"><b>Wk 14</b><div>Indian Tonic + new flavour<small>Add-on</small></div><span class="chip g">Delivered</span></div>
+    <div class="st"><b>Wk 19</b><div>Indian Tonic<small>Next dispatch</small></div><span class="chip a">Scheduled</span></div></div></div></div>
+ </div>
+</div>
+</div></section>
+
+<section class="band" id="signals"><div class="wrap">
+<div class="sec"><span class="eyeb">fastrr Signals</span><h2>Know who’s pouring <em>before they sign up.</em></h2><p>26+ buyer tags on every identified visitor, built from behaviour across the network. Examples for Sepoy:</p></div>
+<div class="tagwall">
+ <div class="tg"><h4>Occasion · decides the message</h4><p><span>Party planner</span><span>Festive gifter</span><span>Home-bar regular</span><span>Weekend host</span></p></div>
+ <div class="tg"><h4>Cycle · decides the timing</h4><p><span>First-time</span><span>Repeat · ~4–6 weeks</span><span>Lapsed</span><span>Subscriber</span></p></div>
+ <div class="tg"><h4>Value · decides the offer</h4><p><span>Premium</span><span>Bulk buyer</span><span>Offer-led</span><span>Full-price</span></p></div>
+ <div class="tg"><h4>Taste · decides the product</h4><p><span>Tonic loyalist</span><span>Ginger fan</span><span>Flavour explorer</span><span>Low-cal seeker</span></p></div>
+ <div class="tg"><h4>Time · decides when</h4><p><span>Weekday evening</span><span>Friday rush</span><span>Late-night</span></p></div>
+ <div class="tg"><h4>Channel · decides where</h4><p><span>WhatsApp-responsive</span><span>Email-responsive</span><span>Also buys on quick commerce</span></p></div>
+</div>
+<p class="note">Tag names are illustrative; live tags come from fastrr’s buyer-tag library and Sepoy’s own data.</p>
+</div></section>
+
+<section class="band" id="refill"><div class="wrap">
+<div class="sec"><span class="eyeb">Refills + Save &amp; Subscribe</span><h2>Turn regulars into <em>subscribers.</em></h2><p>No subscription on the site today. fastrr adds one, and runs the refill journeys around it.</p></div>
+<div class="cal">
+ <div class="cm"><span class="w">Order 1</span><h4>Learn the cycle</h4><p>Signals tracks pack size and reorder gap per shopper.</p><div class="ch">Signals</div></div>
+ <div class="cm"><span class="w">Before run-out</span><h4>One-tap refill</h4><p>WhatsApp reminder timed to their cycle, with reorder, swap or not-yet.</p><div class="ch">WhatsApp</div></div>
+ <div class="cm"><span class="w">Order 3</span><h4>Offer to subscribe</h4><p>Save &amp; Subscribe at checkout, with a subscriber price and UPI Autopay.</p><div class="ch">Checkout</div></div>
+ <div class="cm"><span class="w">Each cycle</span><h4>Stay in control</h4><p>Skip, pause, swap flavour or add a new one, all by reply.</p><div class="ch">WhatsApp</div></div>
+ <div class="cm"><span class="w">If lapsed</span><h4>Win back</h4><p>Lapsed regulars brought back with their favourite and a reason to return.</p><div class="ch">WhatsApp · email · Meta</div></div>
+</div>
+</div></section>
+
+<section class="band" id="restock"><div class="wrap">
+<div class="sec"><span class="eyeb">Back in stock + cart recovery</span><h2>Sold-out demand, <em>brought back.</em></h2><p>The same trigger gets a different message for each segment, and every journey stops the moment the shopper orders.</p></div>
+<div class="tblw"><table><thead><tr><th>Trigger</th><th>Segment (tags)</th><th>First touch</th><th>Message leads with</th><th>Then</th></tr></thead><tbody>
+<tr><td>Back in stock</td><td>Party planner · deadline</td><td>Restock day, morning</td><td>Dispatched today, arrives by their date</td><td>Add a matching mixer</td></tr>
+<tr><td>Back in stock</td><td>Home-bar regular</td><td>Restock day, evening</td><td>“Your favourite is back”</td><td>Offer Save &amp; Subscribe</td></tr>
+<tr><td>Back in stock</td><td>Offer-led</td><td>Restock day</td><td>Current offer, e.g. holiday sale</td><td>Reminder before the offer ends</td></tr>
+<tr><td>Cart left</td><td>Deadline buyer</td><td>30 minutes</td><td>Delivery date for their pin code</td><td>WhatsApp → email → Meta</td></tr>
+<tr><td>Cart left</td><td>First-time, price-led</td><td>1 hour</td><td>First-order offer</td><td>Tasting pack as a lower-cost start</td></tr>
+<tr><td>Browse, no cart</td><td>Gifter</td><td>Next evening</td><td>Explorer’s Kits and festive kit</td><td>Assist for bulk questions</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band" id="suite"><div class="wrap">
+<div class="sec"><span class="eyeb">The fastrr suite</span><h2>Everything in the stories, <em>in one table.</em></h2></div>
+<div class="tblw"><table><thead><tr><th>Product</th><th>What it does for Sepoy</th><th>In the story</th></tr></thead><tbody>
+<tr><td>fastrr Identify</td><td>Recognises 45–55% of anonymous visitors, across 220M+ addresses and 1B+ data points</td><td>Kabir’s first visit · one-tap “notify me”</td></tr>
+<tr><td>fastrr Signals</td><td>26+ buyer tags: occasion, reorder cycle, taste, value, timing, channel</td><td>All three shoppers</td></tr>
+<tr><td>fastrr Engage</td><td>Back-in-stock, cart recovery, refill and win-back journeys, gifting calendar, Meta retargeting</td><td>Kabir’s restock · Naina’s next season · Arjun’s refills</td></tr>
+<tr><td>Save &amp; Subscribe</td><td>Subscriptions with UPI Autopay; skip, pause, swap and add-ons by WhatsApp</td><td>Arjun’s subscription</td></tr>
+<tr><td>fastrr Assist</td><td>24/7 answers on pairings, packaging and delivery from Sepoy’s content; bulk orders to Sepoy’s team</td><td>Naina’s kit questions</td></tr>
+<tr><td>fastrr Ads</td><td>Gifter, party-planner and premium audiences, optimised on delivered orders</td><td>Naina’s Instagram ad</td></tr>
+<tr><td>fastrr Checkout</td><td>98% address pre-fill, Quick Pay, delivery dates at checkout, RTO controls</td><td>All three checkouts</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<div class="sec"><span class="eyeb">Already live</span><h2>Brands seeing it <em>work.</em></h2></div>
+<div class="proof">
+ <div class="pf"><b>1,000+</b><h4>The Hatke</h4><p>Carts recovered at 8.1% conversion</p></div>
+ <div class="pf"><b>+135%</b><h4>Blue Nectar</h4><p>More orders</p></div>
+ <div class="pf"><b>+17%</b><h4>Rare Rabbit</h4><p>Higher checkout conversion</p></div>
+ <div class="pf"><b>80→92%</b><h4>Fixderma</h4><p>Higher prepaid share</p></div>
+ <div class="pf"><b>12–22%</b><h4>PDP-to-cart lift</h4><p>With fastrr on product pages</p></div>
+</div>
+</div></section>
+
+<section class="band" id="demo"><div class="wrap">
+<div class="cta"><span class="eyeb">Next step</span><h2>See it on <em>Sepoy’s own</em> shoppers.</h2><p class="l">A 30-minute walkthrough on sepoyandco.com: how many visitors we’d identify, how much sold-out demand we could bring back, and which refill journeys we’d switch on first.</p>
+<div class="steps">
+ <div><span>01</span><h3>Demo</h3><p>Identify, Signals, Engage, Save &amp; Subscribe and Checkout, shown on Sepoy’s store.</p></div>
+ <div><span>02</span><h3>Free audit</h3><p>Share recent traffic and order data; we estimate identified visitors, reorder cycles and recoverable carts.</p></div>
+ <div><span>03</span><h3>Pilot</h3><p>Go live with back-in-stock, cart recovery and refill journeys, reviewed together every week.</p></div>
+</div></div>
+</div></section>
+
+<footer><div class="wrap">
+<p>fastrr by Shiprocket · Prepared for Sepoy &amp; Co · December 2026</p>
+<p>Kabir, Naina and Arjun are composite shoppers. UI mockups, timings, addresses, reorder cycles and tag values are illustrative. Product names, ₹1,320 and ₹1,549 prices, the holiday sale, same-day dispatch and protective packaging are from sepoyandco.com in December 2026 and may change. Save &amp; Subscribe is proposed; the site has no subscription today. Messages go only to shoppers who have opted in. Performance figures come from fastrr’s live brand base and vary by business and setup. Commercials are shared separately.</p>
+</div></footer>
+
+<script>
+function show(k){document.querySelectorAll('.persona').forEach(e=>e.classList.toggle('on',e.id==='p-'+k));document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.k===k));if(history.replaceState)history.replaceState(null,'','#'+k)}
+(function(){var h=location.hash.slice(1);if(['kabir','naina','arjun'].indexOf(h)>-1){show(h);setTimeout(function(){document.getElementById('shoppers').scrollIntoView()},50)}})();
+</script>
+</body>
+</html>
